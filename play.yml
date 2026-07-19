@@ -1,0 +1,19 @@
+---
+- name: executing script for java and jenkins on master
+  hosts: localhost
+  become: true
+  tasks:
+    - script: localhost.sh
+
+- name: executing script for installation of java, docker, k8s k8s-master
+  hosts: K8-M
+  become: true
+  tasks:
+    - script: master.sh
+
+- name: executing script for k8s installation on slavel
+  hosts: K8-S
+  become: true
+  tasks:
+    - script: worker.sh
+
